@@ -1,0 +1,58 @@
+// Swap these local image paths, words, and optional audio paths for your own.
+// Audio can be an MP3, M4A, WAV, or another format supported by the browser.
+export const memories = [
+  {
+    id: 'first-coffee',
+    title: 'Our little coffee date',
+    image: '/images/memory-01.svg',
+    alt: 'Illustrated placeholder portrait for our little coffee date',
+    wish: 'Here’s to all the tiny moments that somehow become my favorite memories. I love doing life with you.',
+    audio: '',
+    rotation: '-1.5deg',
+  },
+  {
+    id: 'sunny-days',
+    title: 'Slow sunny days',
+    image: '/images/memory-02.svg',
+    alt: 'Illustrated placeholder portrait for slow sunny days',
+    wish: 'You make ordinary days feel like the best days. I hope this year brings you so much sunshine.',
+    audio: '',
+    rotation: '1.2deg',
+  },
+  {
+    id: 'silly-us',
+    title: 'Being silly with you',
+    image: '/images/memory-03.svg',
+    alt: 'Illustrated placeholder portrait for being silly together',
+    wish: 'Thank you for every laugh, every weird joke, and every time you make me laugh when I need it most.',
+    audio: '',
+    rotation: '-0.8deg',
+  },
+  {
+    id: 'little-adventures',
+    title: 'Our little adventures',
+    image: '/images/memory-04.svg',
+    alt: 'Illustrated placeholder portrait for our little adventures',
+    wish: 'No matter where we go, being next to you is always my favorite place to be.',
+    audio: '',
+    rotation: '1.7deg',
+  },
+  {
+    id: 'cozy-evenings',
+    title: 'Cozy evenings in',
+    image: '/images/memory-05.svg',
+    alt: 'Illustrated placeholder portrait for cozy evenings together',
+    wish: 'More blankets, more snacks, more of our favorite shows, and more time with you. That’s my perfect plan.',
+    audio: '',
+    rotation: '-1.1deg',
+  },
+  {
+    id: 'my-favorite-person',
+    title: 'My favorite person',
+    image: '/images/memory-06.svg',
+    alt: 'Illustrated placeholder portrait for my favorite person',
+    wish: 'Happy birthday to the person who makes my world brighter just by being in it. I love you so much.',
+    audio: '',
+    rotation: '0.9deg',
+  },
+]
