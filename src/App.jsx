@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { memories } from './memories.js'
 
+const hasText = (value) => typeof value === 'string' && value.trim().length > 0
+
 function Heart({ className = '' }) {
   return (
     <svg className={className} viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
@@ -52,9 +54,10 @@ function MemoryDialog({ memory, onClose, closeButtonRef, openerRef }) {
   const [audioError, setAudioError] = useState(false)
   const audioRef = useRef(null)
   const dialogRef = useRef(null)
+  const audioSource = hasText(memory.audio) ? memory.audio.trim() : ''
 
   useEffect(() => {
-    const audio = memory.audio ? new Audio(memory.audio) : null
+    const audio = audioSource ? new Audio(audioSource) : null
     audioRef.current = audio
     if (audio) {
       audio.preload = 'none'
@@ -102,7 +105,7 @@ function MemoryDialog({ memory, onClose, closeButtonRef, openerRef }) {
       audioRef.current = null
       openerRef.current?.focus()
     }
-  }, [memory, onClose, closeButtonRef, openerRef])
+  }, [memory, audioSource, onClose, closeButtonRef, openerRef])
 
   const toggleAudio = async () => {
     const audio = audioRef.current
@@ -133,7 +136,8 @@ function MemoryDialog({ memory, onClose, closeButtonRef, openerRef }) {
         className="memory-dialog"
         role="dialog"
         aria-modal="true"
-        aria-labelledby="memory-dialog-title"
+        aria-labelledby={hasText(memory.popupTitle) ? 'memory-dialog-title' : undefined}
+        aria-label={hasText(memory.popupTitle) ? undefined : `Birthday note from ${memory.name}`}
         ref={dialogRef}
       >
         <button className="dialog-close" ref={closeButtonRef} onClick={onClose} aria-label="Close memory" type="button">
@@ -151,23 +155,20 @@ function MemoryDialog({ memory, onClose, closeButtonRef, openerRef }) {
         )}
         <div className="dialog-copy">
           <span className="eyebrow"><Heart className="inline-heart" /> a birthday note from {memory.name}</span>
-          <h2 id="memory-dialog-title">{memory.popupTitle}</h2>
-          <p>{memory.wish}</p>
-          <div className="audio-area">
-            {memory.audio ? (
+          {hasText(memory.popupTitle) && <h2 id="memory-dialog-title">{memory.popupTitle.trim()}</h2>}
+          {hasText(memory.wish) && <p>{memory.wish.trim()}</p>}
+          {audioSource && (
+            <div className="audio-area">
               <button className="audio-button" onClick={toggleAudio} type="button" aria-label={playing ? 'Pause audio' : 'Play audio'}>
                 <span className="audio-icon"><PlayIcon playing={playing} /></span>
                 <span>{playing ? 'Playing for you' : `${memory.name} recorded a little something`}</span>
               </button>
-            ) : (
-              <button className="audio-button audio-button-disabled" type="button" disabled aria-label="Audio will be added later">
-                <span className="audio-icon"><PlayIcon playing={false} /></span>
-                <span>{memory.name}’s voice note goes here</span>
-              </button>
-            )}
             {audioError && <p className="audio-error" role="status">This recording couldn’t be played. Check the audio file path.</p>}
-          </div>
-          <span className="dialog-signoff">{memory.popupSignoff} <Heart className="signoff-heart" /></span>
+            </div>
+          )}
+          {hasText(memory.popupSignoff) && (
+            <span className="dialog-signoff">{memory.popupSignoff.trim()} <Heart className="signoff-heart" /></span>
+          )}
         </div>
       </section>
     </div>
