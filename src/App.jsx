@@ -151,7 +151,7 @@ function MemoryDialog({ memory, onClose, closeButtonRef, openerRef }) {
         )}
         <div className="dialog-copy">
           <span className="eyebrow"><Heart className="inline-heart" /> a birthday note from {memory.name}</span>
-          <h2 id="memory-dialog-title">For you, with love</h2>
+          <h2 id="memory-dialog-title">{memory.popupTitle}</h2>
           <p>{memory.wish}</p>
           <div className="audio-area">
             {memory.audio ? (
@@ -167,7 +167,7 @@ function MemoryDialog({ memory, onClose, closeButtonRef, openerRef }) {
             )}
             {audioError && <p className="audio-error" role="status">This recording couldn’t be played. Check the audio file path.</p>}
           </div>
-          <span className="dialog-signoff">all my love, always <Heart className="signoff-heart" /></span>
+          <span className="dialog-signoff">{memory.popupSignoff} <Heart className="signoff-heart" /></span>
         </div>
       </section>
     </div>
