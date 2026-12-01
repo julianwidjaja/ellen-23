@@ -50,12 +50,14 @@ h1, h2, p, figure { margin: 0; }
 .hero-link { display: inline-flex; align-items: center; gap: 12px; margin-top: 25px; border-bottom: 1px solid #ca8585; color: #a95f66; padding-bottom: 5px; text-decoration: none; font-size: 12px; letter-spacing: .07em; transition: gap .2s ease; }
 .hero-link:hover { gap: 18px; }
 .hero-link span { font-size: 16px; }
-.hero-sticker { position: absolute; width: 148px; aspect-ratio: 1; padding: 7px; background: white; border-radius: 50%; box-shadow: 0 12px 28px #70544a24, 0 2px 5px #70544a12; z-index: 1; }
-.hero-sticker img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-.sticker-one { top: 66px; left: 10.5%; transform: rotate(-11deg); }
-.sticker-two { right: 10%; top: 84px; width: 126px; transform: rotate(9deg); }
-.sticker-three { bottom: 57px; left: 17%; width: 123px; transform: rotate(9deg); }
-.sticker-four { bottom: 72px; right: 15%; width: 144px; transform: rotate(-8deg); }
+.hero-sticker { display: block; position: absolute; width: 105px; height: 122px; z-index: 2; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 9px 8px #70544a2b); }
+.hero-sticker img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.sticker-one { top: 49px; left: 13%; transform: rotate(-11deg); }
+.sticker-two { right: 13%; top: 56px; width: 96px; transform: rotate(9deg); }
+.sticker-three { top: 41%; left: 3%; width: 89px; transform: rotate(9deg); }
+.sticker-four { top: 40%; right: 3%; width: 95px; transform: rotate(-8deg); }
+.sticker-five { bottom: 44px; left: 20%; width: 99px; transform: rotate(7deg); }
+.sticker-six { bottom: 47px; right: 20%; width: 101px; transform: rotate(-6deg); }
 .sticker-heart, .sticker-star { position: absolute; display: grid; place-items: center; width: 31px; height: 31px; right: -5px; top: 7px; border-radius: 50%; background: #e99b99; color: white; font-size: 15px; box-shadow: 0 3px 9px #795e5426; }
 .sticker-star { right: auto; left: -13px; top: auto; bottom: 8px; width: 27px; height: 27px; background: #e9c27f; font-size: 16px; }
 .hero-sparkle { position: absolute; color: #d5aa70; font-size: 22px; }
@@ -68,16 +70,16 @@ h1, h2, p, figure { margin: 0; }
 .section-heading h2 { margin-top: 11px; color: #513d3a; font: 400 clamp(34px, 4.5vw, 49px)/1 Georgia, serif; letter-spacing: -.04em; }
 .section-heading > p { color: #9b827a; font: italic 14px/1.6 Georgia, serif; text-align: right; }
 .memory-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 26px; }
-.memory-card { display: block; padding: 12px 12px 15px; border: 1px solid #f0e5dc; border-radius: 4px; background: #fffefa; color: inherit; box-shadow: 0 7px 18px #70554a0b; cursor: pointer; transition: transform .24s ease, box-shadow .24s ease; }
+.memory-card { display: block; padding: 10px 12px 15px; border: 0; border-radius: 4px; background: transparent; color: inherit; cursor: pointer; transition: transform .24s ease; }
 .memory-card:nth-child(3n + 1) { transform: rotate(-.8deg); }.memory-card:nth-child(3n + 2) { transform: rotate(.7deg); }.memory-card:nth-child(3n) { transform: rotate(-.3deg); }
-.memory-card:hover { transform: translateY(-6px) rotate(0); box-shadow: 0 15px 30px #70554a19; }
-.card-photo-wrap { position: relative; display: block; padding: 7px; background: #f7eee7; }
-.card-photo { display: block; width: 100%; aspect-ratio: 1.2; object-fit: cover; transition: transform .25s ease; }
-.memory-card:hover .card-photo { transform: rotate(var(--photo-rotation)) scale(1.015); }
-.card-heart { position: absolute; display: grid; place-items: center; right: 16px; bottom: 15px; width: 34px; height: 34px; border: 3px solid #fffefa; border-radius: 50%; background: #e89b99; color: white; }
+.memory-card:hover { transform: translateY(-5px) rotate(0); }
+.card-sticker-wrap { position: relative; display: grid; place-items: center; height: 228px; }
+.card-sticker { display: block; max-width: 94%; height: 218px; object-fit: contain; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 8px 6px #70554a29); transition: transform .25s ease; }
+.memory-card:hover .card-sticker { transform: rotate(var(--photo-rotation)) scale(1.04); }
+.card-heart { position: absolute; display: grid; place-items: center; top: 14px; right: calc(50% - 78px); width: 31px; height: 31px; border: 3px solid var(--paper); border-radius: 50%; background: #e89b99; color: white; }
 .card-heart svg { width: 15px; }
-.card-copy { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 3px 1px; }
-.card-title { color: #594541; font: 19px/1.15 Georgia, serif; }
+.card-copy { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 7px 3px 1px; }
+.card-title { color: #594541; font: 20px/1.15 Georgia, serif; }
 .card-hint { flex: 0 0 auto; color: #a88d85; font-size: 10px; }
 .card-hint span { color: var(--pink); font-size: 14px; }
 
@@ -89,9 +91,11 @@ h1, h2, p, figure { margin: 0; }
 .dialog-backdrop { position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; overflow-y: auto; padding: 28px; background: #3425229c; backdrop-filter: blur(5px); animation: fade-in .2s ease both; }
 .memory-dialog { position: relative; display: grid; grid-template-columns: minmax(230px, .9fr) minmax(290px, 1.1fr); width: min(800px, 100%); min-height: 440px; padding: 27px; gap: 35px; background: #fffaf5; box-shadow: 0 25px 80px #281b1a55; animation: dialog-in .26s cubic-bezier(.2,.75,.3,1) both; }
 .dialog-close { position: absolute; z-index: 2; top: 13px; right: 14px; display: grid; place-items: center; width: 37px; height: 37px; border: 1px solid #eddfd6; border-radius: 50%; background: #fffaf5; color: #775d57; font-size: 27px; line-height: 1; cursor: pointer; }
-.dialog-image-frame { align-self: center; position: relative; padding: 12px 12px 34px; background: white; box-shadow: 0 8px 23px #654a3d22; transform: rotate(-2deg); }
-.dialog-image { display: block; width: 100%; aspect-ratio: .94; object-fit: cover; }
-.tape { position: absolute; width: 77px; height: 22px; top: -10px; left: calc(50% - 38px); background: #edcf9aaf; transform: rotate(-4deg); }
+.dialog-sticker-stage { position: relative; display: grid; place-items: center; align-self: stretch; min-height: 350px; }
+.dialog-sticker-blob { position: absolute; width: 89%; height: 74%; border-radius: 58% 42% 51% 49% / 45% 52% 48% 55%; background: #f5e5df; transform: rotate(-6deg); }
+.dialog-sticker { position: relative; display: block; height: 330px; max-width: 95%; object-fit: contain; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 0 5px #fff) drop-shadow(0 12px 9px #70554a2e); transform: rotate(-2deg); }
+.dialog-photo-frame { align-self: center; position: relative; padding: 11px 11px 30px; background: #fff; box-shadow: 0 8px 23px #654a3d22; transform: rotate(-2deg); }
+.dialog-photo { display: block; width: 100%; aspect-ratio: .94; object-fit: cover; }
 .dialog-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 28px 23px 20px 0; }
 .inline-heart { display: inline-block; width: 12px; margin-right: 4px; vertical-align: -2px; }
 .dialog-copy h2 { margin-top: 15px; color: #503a38; font: 400 39px/1.07 Georgia, serif; letter-spacing: -.04em; }
@@ -115,19 +119,23 @@ h1, h2, p, figure { margin: 0; }
   .header-note { font-size: 13px; }
   .hero { height: 570px; min-height: 0; }
   .hero::before { width: min(112%, 490px); height: 360px; }
-  .hero-sticker { width: 104px; padding: 5px; }
-  .sticker-one { top: 46px; left: 4%; }
-  .sticker-two { top: 78px; right: 3%; width: 92px; }
-  .sticker-three { bottom: 55px; left: 7%; width: 90px; }
-  .sticker-four { bottom: 48px; right: 5%; width: 104px; }
+  .hero-sticker { width: 77px; height: 90px; }
+  .sticker-one { top: 38px; left: 4%; }
+  .sticker-two { top: 44px; right: 4%; width: 72px; }
+  .sticker-three { top: 42%; left: 0; width: 69px; }
+  .sticker-four { top: 42%; right: 0; width: 72px; }
+  .sticker-five { bottom: 43px; left: 12%; width: 72px; }
+  .sticker-six { bottom: 42px; right: 12%; width: 73px; }
   .hero-caption { right: 3%; bottom: 23px; font-size: 12px; }
   .sparkle-one { left: 17%; top: 33%; }.sparkle-two { right: 16%; top: 35%; }
   .memories-section { padding-top: 37px; padding-bottom: 73px; }
   .memory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; }
-  .memory-card { padding: 8px 8px 12px; }
-  .card-copy { display: block; padding: 11px 2px 0; }
+  .memory-card { padding: 8px 4px 12px; }
+  .card-sticker-wrap { height: 190px; }
+  .card-sticker { height: 180px; }
+  .card-copy { padding: 8px 2px 0; }
   .card-title { display: block; font-size: 17px; }
-  .card-hint { display: block; margin-top: 6px; }
+  .card-hint { display: block; margin-top: 0; }
   .section-heading h2 { font-size: 37px; }
 }
 @media (max-width: 480px) {
@@ -137,11 +145,13 @@ h1, h2, p, figure { margin: 0; }
   .hero::before { width: 113%; height: 315px; }
   .hero h1 { font-size: clamp(52px, 14vw, 68px); }
   .hero-description { max-width: 255px; margin-inline: auto; font-size: 14px; }
-  .hero-sticker { width: 82px; }
-  .sticker-one { top: 46px; left: 1%; }
-  .sticker-two { top: 61px; right: 1%; width: 76px; }
-  .sticker-three { bottom: 57px; left: 5%; width: 73px; }
-  .sticker-four { bottom: 44px; right: 4%; width: 85px; }
+  .hero-sticker { width: 62px; height: 72px; }
+  .sticker-one { top: 29px; left: 3%; }
+  .sticker-two { top: 35px; right: 3%; width: 58px; }
+  .sticker-three { top: 43%; left: -4px; width: 58px; }
+  .sticker-four { top: 43%; right: -4px; width: 61px; }
+  .sticker-five { bottom: 47px; left: 13%; width: 59px; }
+  .sticker-six { bottom: 45px; right: 13%; width: 61px; }
   .sticker-heart { width: 25px; height: 25px; font-size: 12px; }
   .hero-caption { bottom: 19px; font-size: 11px; }
   .hero-sparkle { font-size: 16px; }
@@ -155,7 +165,10 @@ h1, h2, p, figure { margin: 0; }
   .card-heart { right: 12px; bottom: 12px; width: 29px; height: 29px; }
   .dialog-backdrop { align-items: start; padding: 18px 12px; }
   .memory-dialog { display: block; min-height: 0; padding: 22px 19px 24px; }
-  .dialog-image-frame { width: min(245px, 78%); margin: 14px auto 27px; padding: 8px 8px 23px; }
+  .dialog-sticker-stage { min-height: 245px; margin: 5px auto 12px; }
+  .dialog-sticker { height: 235px; }
+  .dialog-sticker-blob { height: 85%; }
+  .dialog-photo-frame { width: min(245px, 78%); margin: 14px auto 27px; padding: 8px 8px 23px; }
   .dialog-copy { padding: 0 3px; }
   .dialog-copy h2 { font-size: 33px; }
   .dialog-copy > p { font-size: 16px; }

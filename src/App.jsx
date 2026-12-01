@@ -27,21 +27,21 @@ function MemoryCard({ memory, onOpen }) {
     <button
       className="memory-card group text-left"
       onClick={(event) => onOpen(memory, event.currentTarget)}
-      aria-label={`Open memory: ${memory.title}`}
+      aria-label={`Read a birthday note from ${memory.name}`}
       type="button"
     >
-      <span className="card-photo-wrap">
+      <span className="card-sticker-wrap">
         <img
-          src={memory.image}
+          src={memory.sticker}
           alt=""
-          className="card-photo"
+          className="card-sticker"
           style={{ '--photo-rotation': memory.rotation }}
         />
         <span className="card-heart" aria-hidden="true"><Heart /></span>
       </span>
       <span className="card-copy">
-        <span className="card-title">{memory.title}</span>
-        <span className="card-hint">A little note for you <span aria-hidden="true">↗</span></span>
+        <span className="card-title">{memory.name}</span>
+        <span className="card-hint">their note is inside <span aria-hidden="true">↗</span></span>
       </span>
     </button>
   )
@@ -139,24 +139,30 @@ function MemoryDialog({ memory, onClose, closeButtonRef, openerRef }) {
         <button className="dialog-close" ref={closeButtonRef} onClick={onClose} aria-label="Close memory" type="button">
           <span aria-hidden="true">×</span>
         </button>
-        <div className="dialog-image-frame">
-          <img src={memory.image} alt={memory.alt} className="dialog-image" />
-          <span className="tape tape-dialog" aria-hidden="true" />
-        </div>
+        {memory.photo ? (
+          <div className="dialog-photo-frame">
+            <img src={memory.photo} alt={memory.photoAlt} className="dialog-photo" />
+          </div>
+        ) : (
+          <div className="dialog-sticker-stage">
+            <span className="dialog-sticker-blob" aria-hidden="true" />
+            <img src={memory.sticker} alt={memory.stickerAlt} className="dialog-sticker" />
+          </div>
+        )}
         <div className="dialog-copy">
-          <span className="eyebrow"><Heart className="inline-heart" /> a little note for you</span>
-          <h2 id="memory-dialog-title">{memory.title}</h2>
+          <span className="eyebrow"><Heart className="inline-heart" /> a birthday note from {memory.name}</span>
+          <h2 id="memory-dialog-title">For you, with love</h2>
           <p>{memory.wish}</p>
           <div className="audio-area">
             {memory.audio ? (
               <button className="audio-button" onClick={toggleAudio} type="button" aria-label={playing ? 'Pause audio' : 'Play audio'}>
                 <span className="audio-icon"><PlayIcon playing={playing} /></span>
-                <span>{playing ? 'Playing for you' : 'A little something to listen to'}</span>
+                <span>{playing ? 'Playing for you' : `${memory.name} recorded a little something`}</span>
               </button>
             ) : (
               <button className="audio-button audio-button-disabled" type="button" disabled aria-label="Audio will be added later">
                 <span className="audio-icon"><PlayIcon playing={false} /></span>
-                <span>Your voice note goes here</span>
+                <span>{memory.name}’s voice note goes here</span>
               </button>
             )}
             {audioError && <p className="audio-error" role="status">This recording couldn’t be played. Check the audio file path.</p>}
@@ -185,35 +191,37 @@ export default function App() {
       <header className="site-header page-shell">
         <a className="brand" href="#top" aria-label="Back to top">
           <Heart className="brand-heart" />
-          <span>just us things</span>
+          <span>your birthday crew</span>
         </a>
-        <span className="header-note">a tiny scrapbook made with love</span>
+        <span className="header-note">a tiny surprise from all of us</span>
       </header>
 
       <section className="hero page-shell" id="top" aria-labelledby="page-title">
         <span className="hero-sparkle sparkle-one" aria-hidden="true">✳</span>
         <span className="hero-sparkle sparkle-two" aria-hidden="true">✦</span>
         <span className="hero-sparkle sparkle-three" aria-hidden="true">✳</span>
-        <figure className="hero-sticker sticker-one"><img src="/images/memory-01.svg" alt="" /><span className="sticker-heart">♥</span></figure>
-        <figure className="hero-sticker sticker-two"><img src="/images/memory-03.svg" alt="" /></figure>
-        <figure className="hero-sticker sticker-three"><img src="/images/memory-05.svg" alt="" /><span className="sticker-star">✦</span></figure>
-        <figure className="hero-sticker sticker-four"><img src="/images/memory-02.svg" alt="" /></figure>
+        <figure className="hero-sticker sticker-one"><img src="/stickers/julian-cutout.png" alt="" /><span className="sticker-heart">♥</span></figure>
+        <figure className="hero-sticker sticker-two"><img src="/stickers/person-02.svg" alt="" /></figure>
+        <figure className="hero-sticker sticker-three"><img src="/stickers/person-03.svg" alt="" /><span className="sticker-star">✦</span></figure>
+        <figure className="hero-sticker sticker-four"><img src="/stickers/person-04.svg" alt="" /></figure>
+        <figure className="hero-sticker sticker-five"><img src="/stickers/person-05.svg" alt="" /></figure>
+        <figure className="hero-sticker sticker-six"><img src="/stickers/person-06.svg" alt="" /></figure>
         <div className="hero-content">
-          <span className="hero-kicker"><span /> today is all about you <span /></span>
-          <h1 id="page-title">Happy Birthday,<br /><em>my love!</em></h1>
-          <p className="hero-description">A few favorite little moments with my favorite person.</p>
+          <span className="hero-kicker"><span /> a little surprise from all of us <span /></span>
+          <h1 id="page-title">Happy<br /><em>Birthday!</em></h1>
+          <p className="hero-description">A few birthday notes from the people who love you most.</p>
           <a className="hero-link" href="#memories">Come take a look <span aria-hidden="true">↓</span></a>
         </div>
-        <span className="hero-caption">my favorite human ♡</span>
+        <span className="hero-caption">you are so loved ♡</span>
       </section>
 
       <section className="memories-section page-shell" id="memories" aria-labelledby="memories-title">
         <div className="section-heading">
           <div>
-            <span className="eyebrow section-eyebrow">little things, big love</span>
-            <h2 id="memories-title">Our favorite moments</h2>
+            <span className="eyebrow section-eyebrow">from your favorite people</span>
+            <h2 id="memories-title">Notes from your people</h2>
           </div>
-          <p>Tap a picture for a note<br className="desktop-break" /> (and maybe a little surprise)</p>
+          <p>Tap a face to read their note<br className="desktop-break" /> (and maybe hear their voice)</p>
         </div>
         <div className="memory-grid">
           {memories.map((memory) => (
@@ -225,7 +233,7 @@ export default function App() {
       <footer className="site-footer page-shell">
         <Heart className="footer-heart" />
         <p>Here’s to you, today and every day.</p>
-        <span>made with all my love</span>
+        <span>with love, from all of us</span>
       </footer>
 
       {selectedMemory && (

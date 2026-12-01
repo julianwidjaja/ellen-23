@@ -9,12 +9,13 @@ npm install
 npm run dev
 ```
 
-## Add your own memories
+## Add the birthday crew’s portraits and notes
 
-1. Put each photo in `public/images/` (JPG, PNG, or WebP work well). Sticker-style portraits can be transparent PNG or WebP; regular photos are cropped to fit.
-2. Put voice notes or music in `public/audio/`.
-3. Edit `src/memories.js`: replace each `image`, `alt`, `title`, and `wish`. Set `audio` to a path such as `/audio/coffee-date.m4a`. Leave it as an empty string to keep the audio button disabled.
-4. Change the page heading in `src/App.jsx` and the browser tab title in `index.html`.
+1. Make a head cutout for each person with the photo background removed, then save it as a transparent PNG or WebP in `public/stickers/`. The site adds a white sticker edge and shadow. `public/stickers/julian-cutout.png` is the cutout used for Julian’s sample entry; the original JPEG is kept alongside it.
+2. Put each person’s regular popup photo in `public/images/` and their voice note or chosen music in `public/audio/`.
+3. Edit `src/memories.js`: change each person’s `name`, `sticker`, `stickerAlt`, `photo`, `photoAlt`, `wish`, and optional `audio`. For example, set `photo` to `/images/julian-birthday.jpg`. Leave `photo` empty to show the sticker in the popup until you add the regular photo. Leave `audio` empty to show a disabled audio button.
+4. The first sample entry is Julian; the remaining entries stand for her friends. Add or remove entries to match the group, keeping each `id` unique. Every person gets an individual face sticker, note, separate popup photo, and optional audio.
+5. Change the birthday heading in `src/App.jsx` and the browser tab title in `index.html` if you want to personalize them.
 
 To add another memory, add another object to the `memories` list. Keep each `id` unique.
 
