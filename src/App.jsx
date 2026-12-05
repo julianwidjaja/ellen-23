@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { memories } from './memories.js'
+import { heroStickers } from './heroStickers.js'
 
 const hasText = (value) => typeof value === 'string' && value.trim().length > 0
 
@@ -201,12 +202,13 @@ export default function App() {
         <span className="hero-sparkle sparkle-one" aria-hidden="true">✳</span>
         <span className="hero-sparkle sparkle-two" aria-hidden="true">✦</span>
         <span className="hero-sparkle sparkle-three" aria-hidden="true">✳</span>
-        <figure className="hero-sticker sticker-one"><img src="/stickers/julian-cutout.png" alt="" /><span className="sticker-heart">♥</span></figure>
-        <figure className="hero-sticker sticker-two"><img src="/stickers/person-02.svg" alt="" /></figure>
-        <figure className="hero-sticker sticker-three"><img src="/stickers/person-03.svg" alt="" /><span className="sticker-star">✦</span></figure>
-        <figure className="hero-sticker sticker-four"><img src="/stickers/person-04.svg" alt="" /></figure>
-        <figure className="hero-sticker sticker-five"><img src="/stickers/person-05.svg" alt="" /></figure>
-        <figure className="hero-sticker sticker-six"><img src="/stickers/person-06.svg" alt="" /></figure>
+        {heroStickers.slice(0, 16).map((sticker, index) => (
+          <figure className="hero-sticker" key={sticker.id}>
+            <img src={sticker.src} alt="" />
+            {index === 0 && <span className="sticker-heart" aria-hidden="true">♥</span>}
+            {index === 2 && <span className="sticker-star" aria-hidden="true">✦</span>}
+          </figure>
+        ))}
         <div className="hero-content">
           <span className="hero-kicker"><span /> a little surprise from all of us <span /></span>
           <h1 id="page-title">Happy<br /><em>Birthday!</em></h1>
