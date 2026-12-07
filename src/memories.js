@@ -93,4 +93,17 @@ export const memories = [
     audio: '/audio/brian.mp3',
     rotation: '1.2deg',
   },
+  {
+    id: 'jemi',
+    name: 'Jemi',
+    popupTitle: 'HUSS HUSS HUSS',
+    popupSignoff: '',
+    sticker: '/stickers/jemi-cutout.png',
+    stickerAlt: 'Illustrated placeholder head sticker for Jemi',
+    photo: '',
+    photoAlt: '',
+    wish: 'happy birthday cici HUSS HUSS HUSS, pushing 30 in the big 26\'',
+    audio: '/audio/jemi.mp3',
+    rotation: '1.2deg',
+  },
 ]

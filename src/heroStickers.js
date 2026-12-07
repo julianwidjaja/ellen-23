@@ -8,4 +8,5 @@ export const heroStickers = [
   { id: 'erick', src: '/stickers/erick-cutout.png' },
   { id: 'ivy', src: '/stickers/ivy-cutout.png' },
   { id: 'brian', src: '/stickers/brian-cutout.png' },
+  { id: 'jemi', src: '/stickers/jemi-cutout.png' },
 ]
