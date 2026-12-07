@@ -80,4 +80,17 @@ export const memories = [
     audio: '',
     rotation: '1.2deg',
   },
+  {
+    id: 'brian',
+    name: 'Brian',
+    popupTitle: 'bbbrr brr patapim',
+    popupSignoff: '',
+    sticker: '/stickers/brian-cutout.png',
+    stickerAlt: 'Illustrated placeholder head sticker for Brian',
+    photo: '',
+    photoAlt: '',
+    wish: 'hbd len, semoga marlowe masih sehat dan rajin menabung balik vancouver',
+    audio: '/audio/brian.mp3',
+    rotation: '1.2deg',
+  },
 ]
