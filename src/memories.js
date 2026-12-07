@@ -67,4 +67,17 @@ export const memories = [
     audio: '/audio/erick.ogg',
     rotation: '1.2deg',
   },
+  {
+    id: 'ivy',
+    name: 'Ivy',
+    popupTitle: '生日快乐，漂亮女孩',
+    popupSignoff: 'best regards',
+    sticker: '/stickers/ivy-cutout.png',
+    stickerAlt: 'Illustrated placeholder head sticker for Ivy',
+    photo: '/images/ivy.jpg',
+    photoAlt: 'A favorite photo of Ivy',
+    wish: 'happy birthday i miss you lots!!! inshaallah bakal dapet kerja soon and kita bisa ke quebec lagi :3',
+    audio: '',
+    rotation: '1.2deg',
+  },
 ]
