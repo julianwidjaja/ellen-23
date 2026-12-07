@@ -119,4 +119,17 @@ export const memories = [
     audio: '/audio/olyn.m4a',
     rotation: '1.2deg',
   },
+  {
+    id: 'cherie',
+    name: 'Cherie',
+    popupTitle: '祝妳生日快乐姐妹！🥳🎉',
+    popupSignoff: '妳的台湾姐妹, Cherie',
+    sticker: '/stickers/cherie-cutout.png',
+    stickerAlt: 'Illustrated placeholder head sticker for Cherie',
+    photo: '/images/cherie.jpeg',
+    photoAlt: 'A favorite photo of Cherie',
+    wish: '希望妳今年越聪, 越漂亮, 祝你願望都能實! 希望妳的中文与法文学的更好。超爱妳Ellenie! ! !',
+    audio: '/audio/cherie.mov',
+    rotation: '1.2deg',
+  },
 ]

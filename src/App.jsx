@@ -6,7 +6,7 @@ const hasText = (value) => typeof value === 'string' && value.trim().length > 0
 const memoryRotations = new Map(
   memories.map(({ id }) => [id, `${(Math.random() * 2 - 1).toFixed(2)}deg`]),
 )
-const COUNTDOWN_ENABLED = true // Set to false to preview the site before release.
+const COUNTDOWN_ENABLED = false // Set to false to preview the site before release.
 const releaseAt = new Date('2026-12-08T00:00:00+07:00').getTime()
 
 function getCountdown(now) {

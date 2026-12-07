@@ -10,6 +10,7 @@ export const heroStickers = [
   { id: 'brian', src: '/stickers/brian-cutout.png' },
   { id: 'jemi', src: '/stickers/jemi-cutout.png' },
   { id: 'olyn', src: '/stickers/olyn-cutout.png' },
+  { id: 'cherie', src: '/stickers/cherie-cutout.png' },
   { id: 'julian', src: '/stickers/julian-cutout.png' },
   { id: 'gri', src: '/stickers/gri-cutout.png' },
   { id: 'nadya', src: '/stickers/nad-cutout.png' },
@@ -19,4 +20,5 @@ export const heroStickers = [
   { id: 'brian', src: '/stickers/brian-cutout.png' },
   { id: 'jemi', src: '/stickers/jemi-cutout.png' },
   { id: 'olyn', src: '/stickers/olyn-cutout.png' },
+  { id: 'cherie', src: '/stickers/cherie-cutout.png' },
 ]
