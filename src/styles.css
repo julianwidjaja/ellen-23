@@ -32,6 +32,18 @@ main {
   background-image: radial-gradient(#cda59a1a .7px, transparent .7px);
   background-size: 12px 12px;
 }
+.countdown-screen { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 24px; }
+.countdown-card { position: relative; isolation: isolate; width: min(620px, 100%); padding: clamp(34px, 7vw, 68px) clamp(20px, 6vw, 54px); text-align: center; }
+.countdown-card::before { content: ''; position: absolute; z-index: -1; inset: 9% 2%; border-radius: 48% 52% 44% 56% / 50% 45% 55% 50%; background: #f8e8e2; transform: rotate(-2deg); }
+.countdown-heart { display: block; width: 24px; margin: 0 auto 17px; color: var(--pink); }
+.countdown-card h1 { margin-top: 19px; color: #503a38; font: 400 clamp(44px, 8vw, 70px)/.98 Georgia, 'Times New Roman', serif; letter-spacing: -.06em; }
+.countdown-card h1 em { color: var(--pink); font-weight: 400; }
+.countdown-card > p { margin-top: 19px; color: #8e7671; font: 16px/1.6 Georgia, serif; }
+.countdown-clock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 32px auto 23px; max-width: 440px; }
+.countdown-unit { display: flex; flex-direction: column; gap: 6px; padding: 14px 5px 12px; border: 1px solid #efdcd4; border-radius: 8px; background: #fffaf5d9; }
+.countdown-value { color: #594541; font: 400 clamp(28px, 6vw, 42px)/1 Georgia, serif; font-variant-numeric: tabular-nums; }
+.countdown-label { color: #a1847c; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.countdown-date { color: #a1847c; font: italic 13px Georgia, serif; }
 .page-shell { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
 .site-header { height: 76px; display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 2; }
 .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; font: 600 13px/1 'Avenir Next', Avenir, sans-serif; letter-spacing: .06em; text-transform: uppercase; }

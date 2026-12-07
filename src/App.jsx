@@ -6,6 +6,18 @@ const hasText = (value) => typeof value === 'string' && value.trim().length > 0
 const memoryRotations = new Map(
   memories.map(({ id }) => [id, `${(Math.random() * 2 - 1).toFixed(2)}deg`]),
 )
+const COUNTDOWN_ENABLED = true // Set to false to preview the site before release.
+const releaseAt = new Date('2026-12-08T00:00:00+07:00').getTime()
+
+function getCountdown(now) {
+  const secondsLeft = Math.max(0, Math.ceil((releaseAt - now) / 1000))
+  return [
+    { label: 'days', value: Math.floor(secondsLeft / 86400) },
+    { label: 'hours', value: Math.floor((secondsLeft % 86400) / 3600) },
+    { label: 'minutes', value: Math.floor((secondsLeft % 3600) / 60) },
+    { label: 'seconds', value: secondsLeft % 60 },
+  ]
+}
 
 function Heart({ className = '' }) {
   return (
@@ -180,10 +192,40 @@ function MemoryDialog({ memory, onClose, closeButtonRef, openerRef }) {
   )
 }
 
+function CountdownScreen({ countdown }) {
+  return (
+    <main className="countdown-screen">
+      <section className="countdown-card" aria-labelledby="countdown-title">
+        <Heart className="countdown-heart" />
+        <span className="eyebrow">a little something is on its way</span>
+        <h1 id="countdown-title">Your surprise<br /><em>is almost here</em></h1>
+        <p>The birthday notes open at midnight, Jakarta time.</p>
+        <div className="countdown-clock" role="timer" aria-label="Time until the birthday surprise opens">
+          {countdown.map(({ label, value }) => (
+            <div className="countdown-unit" key={label}>
+              <span className="countdown-value">{String(value).padStart(2, '0')}</span>
+              <span className="countdown-label">{label}</span>
+            </div>
+          ))}
+        </div>
+        <span className="countdown-date">December 8 · 12:00 AM · Jakarta</span>
+      </section>
+    </main>
+  )
+}
+
 export default function App() {
   const [selectedMemory, setSelectedMemory] = useState(null)
+  const [now, setNow] = useState(() => Date.now())
   const closeButtonRef = useRef(null)
   const openerRef = useRef(null)
+  const awaitingRelease = COUNTDOWN_ENABLED && now < releaseAt
+
+  useEffect(() => {
+    if (!awaitingRelease) return undefined
+    const timer = window.setInterval(() => setNow(Date.now()), 1000)
+    return () => window.clearInterval(timer)
+  }, [awaitingRelease])
 
   const openMemory = (memory, opener) => {
     openerRef.current = opener
@@ -191,6 +233,10 @@ export default function App() {
   }
 
   const closeMemory = () => setSelectedMemory(null)
+
+  if (awaitingRelease) {
+    return <CountdownScreen countdown={getCountdown(now)} />
+  }
 
   return (
     <main className="min-h-screen overflow-hidden">
