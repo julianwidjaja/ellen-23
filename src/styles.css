@@ -81,7 +81,7 @@ h1, h2, p, figure { margin: 0; }
 .section-heading > p { color: #9b827a; font: italic 14px/1.6 Georgia, serif; text-align: right; }
 .memory-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 26px; }
 .memory-card { display: block; padding: 10px 12px 15px; border: 0; border-radius: 4px; background: transparent; color: inherit; cursor: pointer; transition: transform .24s ease; }
-.memory-card:nth-child(3n + 1) { transform: rotate(-.8deg); }.memory-card:nth-child(3n + 2) { transform: rotate(.7deg); }.memory-card:nth-child(3n) { transform: rotate(-.3deg); }
+.memory-card { transform: rotate(var(--card-rotation)); }
 .memory-card:hover { transform: translateY(-5px) rotate(0); }
 .card-sticker-wrap { position: relative; display: grid; place-items: center; height: 228px; }
 .card-sticker { display: block; max-width: 94%; height: 218px; object-fit: contain; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 8px 6px #70554a29); transition: transform .25s ease; }

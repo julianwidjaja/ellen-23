@@ -3,6 +3,9 @@ import { memories } from './memories.js'
 import { heroStickers } from './heroStickers.js'
 
 const hasText = (value) => typeof value === 'string' && value.trim().length > 0
+const memoryRotations = new Map(
+  memories.map(({ id }) => [id, `${(Math.random() * 2 - 1).toFixed(2)}deg`]),
+)
 
 function Heart({ className = '' }) {
   return (
@@ -31,6 +34,7 @@ function MemoryCard({ memory, onOpen }) {
       className="memory-card group text-left"
       onClick={(event) => onOpen(memory, event.currentTarget)}
       aria-label={`Read a birthday note from ${memory.name}`}
+      style={{ '--card-rotation': memoryRotations.get(memory.id) }}
       type="button"
     >
       <span className="card-sticker-wrap">
