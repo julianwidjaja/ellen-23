@@ -41,4 +41,17 @@ export const memories = [
     audio: '/audio/nad.mov',
     rotation: '1.2deg',
   },
+  {
+    id: 'mike',
+    name: 'mikee',
+    popupTitle: 'HAPPY BDAY',
+    popupSignoff: '',
+    sticker: '/stickers/mike-cutout.png',
+    stickerAlt: 'Illustrated placeholder head sticker for Mike',
+    photo: '',
+    photoAlt: '',
+    wish: 'happiest birthday len!! All the best and all the love this year!!',
+    audio: '',
+    rotation: '1.2deg',
+  },
 ]

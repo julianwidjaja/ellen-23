@@ -4,7 +4,7 @@ export const heroStickers = [
   { id: 'julian', src: '/stickers/julian-cutout.png' },
   { id: 'gri', src: '/stickers/gri-cutout.png' },
   { id: 'nadya', src: '/stickers/nad-cutout.png' },
-  { id: 'gri', src: '/stickers/gri-cutout.png' },
+  { id: 'mike', src: '/stickers/mike-cutout.png' },
   { id: 'julian', src: '/stickers/julian-cutout.png' },
   { id: 'gri', src: '/stickers/gri-cutout.png' },
   { id: 'julian', src: '/stickers/julian-cutout.png' },
