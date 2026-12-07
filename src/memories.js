@@ -54,4 +54,17 @@ export const memories = [
     audio: '',
     rotation: '1.2deg',
   },
+  {
+    id: 'erick',
+    name: 'Erick',
+    popupTitle: 'Birthday Wish from Tai Lung',
+    popupSignoff: '',
+    sticker: '/stickers/erick-cutout.png',
+    stickerAlt: 'Illustrated placeholder head sticker for Erick',
+    photo: '',
+    photoAlt: '',
+    wish: 'HOT DIGGITY DAWG homegirl pushing 30, happiest 35th birthday lennn, cepet balik ke kanada supaya bisa makan Chengdu lagi!!',
+    audio: '/audio/erick.ogg',
+    rotation: '1.2deg',
+  },
 ]
