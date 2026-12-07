@@ -66,12 +66,106 @@ function MemoryCard({ memory, onOpen }) {
   )
 }
 
+function PhotoGallery({ memory, photos }) {
+  const galleryRef = useRef(null)
+  const [activeIndex, setActiveIndex] = useState(0)
+
+  const scrollToPhoto = (index) => {
+    const gallery = galleryRef.current
+    if (!gallery) return
+    gallery.scrollTo({ left: index * gallery.clientWidth, behavior: 'smooth' })
+  }
+
+  const handleScroll = (event) => {
+    const gallery = event.currentTarget
+    const nextIndex = Math.min(
+      photos.length - 1,
+      Math.max(0, Math.round(gallery.scrollLeft / gallery.clientWidth)),
+    )
+    setActiveIndex((currentIndex) => currentIndex === nextIndex ? currentIndex : nextIndex)
+  }
+
+  useEffect(() => {
+    const videos = galleryRef.current?.querySelectorAll('video')
+    videos?.forEach((video) => {
+      if (Number(video.dataset.slideIndex) === activeIndex) {
+        video.play().catch(() => {})
+      } else {
+        video.pause()
+      }
+    })
+  }, [activeIndex])
+
+  return (
+    <div className="dialog-photo-frame">
+      <div
+        className="photo-gallery"
+        ref={galleryRef}
+        onScroll={handleScroll}
+        role="region"
+        aria-label={`${memory.name}'s photos`}
+        tabIndex={0}
+      >
+        {photos.map((photo, index) => {
+          const photoAlt = memory.photoAlts?.[index] || (index === 0 ? memory.photoAlt : '') || `${memory.name}, photo ${index + 1}`
+          const isVideo = /\.mp4(?:$|[?#])/i.test(photo)
+
+          return (
+            <div className="photo-gallery-slide" key={`${photo}-${index}`}>
+              {isVideo ? (
+                <video
+                  src={photo}
+                  className="dialog-photo"
+                  aria-label={photoAlt}
+                  autoPlay={index === activeIndex}
+                  muted
+                  loop
+                  playsInline
+                  preload={index === activeIndex ? 'auto' : 'none'}
+                  data-slide-index={index}
+                />
+              ) : (
+                <img src={photo} alt={photoAlt} className="dialog-photo" />
+              )}
+            </div>
+          )
+        })}
+      </div>
+      {photos.length > 1 && (
+        <div className="photo-gallery-controls">
+          <button
+            className="gallery-arrow"
+            type="button"
+            aria-label="Previous photo"
+            disabled={activeIndex === 0}
+            onClick={() => scrollToPhoto(Math.max(0, activeIndex - 1))}
+          >
+            ‹
+          </button>
+          <span className="gallery-status" aria-live="polite">{activeIndex + 1} / {photos.length} · swipe for more</span>
+          <button
+            className="gallery-arrow"
+            type="button"
+            aria-label="Next photo"
+            disabled={activeIndex === photos.length - 1}
+            onClick={() => scrollToPhoto(Math.min(photos.length - 1, activeIndex + 1))}
+          >
+            ›
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}
+
 function MemoryDialog({ memory, onClose, closeButtonRef, openerRef }) {
   const [playing, setPlaying] = useState(false)
   const [audioError, setAudioError] = useState(false)
   const audioRef = useRef(null)
   const dialogRef = useRef(null)
   const audioSource = hasText(memory.audio) ? memory.audio.trim() : ''
+  const configuredPhotos = Array.isArray(memory.photos) ? memory.photos.filter(hasText) : []
+  const photos = (configuredPhotos.length ? configuredPhotos : hasText(memory.photo) ? [memory.photo.trim()] : []).slice(0, 2)
 
   useEffect(() => {
     const audio = audioSource ? new Audio(audioSource) : null
@@ -160,10 +254,8 @@ function MemoryDialog({ memory, onClose, closeButtonRef, openerRef }) {
         <button className="dialog-close" ref={closeButtonRef} onClick={onClose} aria-label="Close memory" type="button">
           <span aria-hidden="true">×</span>
         </button>
-        {memory.photo ? (
-          <div className="dialog-photo-frame">
-            <img src={memory.photo} alt={memory.photoAlt} className="dialog-photo" />
-          </div>
+        {photos.length ? (
+          <PhotoGallery memory={memory} photos={photos} />
         ) : (
           <div className="dialog-sticker-stage">
             <span className="dialog-sticker-blob" aria-hidden="true" />

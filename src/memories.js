@@ -1,6 +1,9 @@
 // One entry per person contributing a note. `sticker` is the cutout shown on
 // the page; `photo` is the separate normal photo shown in the popup.
-// Leave `photo` empty until you add a picture under public/images/.
+// Use `photos: ['/images/name-1.jpg', '/videos/name-2.mp4']` for a swipeable
+// popup gallery (up to two items). MP4s autoplay muted and loop like GIFs;
+// `photo` remains supported for one image.
+// Leave both empty until you add pictures under public/images/.
 export const memories = [
   {
     id: 'julian',
@@ -100,8 +103,8 @@ export const memories = [
     popupSignoff: '',
     sticker: '/stickers/jemi-cutout.png',
     stickerAlt: 'Illustrated placeholder head sticker for Jemi',
-    photo: '',
-    photoAlt: '',
+    photo: '/images/jemi.jpg',
+    photoAlt: 'A favorite photo of Jemi',
     wish: 'happy birthday cici HUSS HUSS HUSS, pushing 30 in the big 26\'',
     audio: '/audio/jemi.mp3',
     rotation: '1.2deg',
@@ -113,8 +116,9 @@ export const memories = [
     popupSignoff: '',
     sticker: '/stickers/olyn-cutout.png',
     stickerAlt: 'Illustrated placeholder head sticker for Olyn',
-    photo: '',
-    photoAlt: '',
+    photo: '/images/olyn.jpg',
+    photos: ['/images/olyn.jpg', '/images/olyn2.jpg'],
+    photoAlt: 'A favorite photo of Olyn',
     wish: 'MWAH MWAH HAPPIEST BIRTHDAY TO THE SEXIEST MOST HOTTEST BAD BITCH IN THE WORLDDD!!! ILYSM AND IMYSMMMM PLEASE COME BACK TO VANCOUVER KANGEN ABIS!! AND I HOPE YOU HAVE THE GREATEST BIRTHDAY EVER BB❤️❤️💋❤️💋 LE PHOQUE M’A POUSSÉ',
     audio: '/audio/olyn.m4a',
     rotation: '1.2deg',
@@ -127,6 +131,7 @@ export const memories = [
     sticker: '/stickers/cherie-cutout.png',
     stickerAlt: 'Illustrated placeholder head sticker for Cherie',
     photo: '/images/cherie.jpeg',
+    photos: ['/images/cherie.mp4', '/images/cherie.jpeg'],
     photoAlt: 'A favorite photo of Cherie',
     wish: '希望妳今年越聪, 越漂亮, 祝你願望都能實! 希望妳的中文与法文学的更好。超爱妳Ellenie! ! !',
     audio: '/audio/cherie.mov',

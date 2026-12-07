@@ -116,8 +116,15 @@ h1, h2, p, figure { margin: 0; }
 .dialog-sticker-stage { position: relative; display: grid; place-items: center; align-self: stretch; min-height: 350px; }
 .dialog-sticker-blob { position: absolute; width: 89%; height: 74%; border-radius: 58% 42% 51% 49% / 45% 52% 48% 55%; background: #f5e5df; transform: rotate(-6deg); }
 .dialog-sticker { position: relative; display: block; height: 330px; max-width: 95%; object-fit: contain; filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 0 5px #fff) drop-shadow(0 12px 9px #70554a2e); transform: rotate(-2deg); }
-.dialog-photo-frame { align-self: center; position: relative; padding: 11px 11px 30px; background: #fff; box-shadow: 0 8px 23px #654a3d22; transform: rotate(-2deg); }
-.dialog-photo { display: block; width: 100%; aspect-ratio: .94; object-fit: cover; }
+.dialog-photo-frame { align-self: center; position: relative; width: 100%; padding: 11px 11px 30px; background: #fff; box-shadow: 0 8px 23px #654a3d22; transform: rotate(-2deg); }
+.photo-gallery { display: flex; width: 100%; aspect-ratio: .94; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; touch-action: pan-x; }
+.photo-gallery::-webkit-scrollbar { display: none; }
+.photo-gallery-slide { flex: 0 0 100%; width: 100%; height: 100%; scroll-snap-align: start; }
+.dialog-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
+.photo-gallery-controls { display: flex; align-items: center; justify-content: space-between; min-height: 24px; margin-top: 7px; margin-bottom: -19px; }
+.gallery-arrow { display: grid; place-items: center; width: 23px; height: 23px; padding: 0; border: 0; border-radius: 50%; background: #f8e7e2; color: #9c6866; font-size: 19px; line-height: 1; cursor: pointer; }
+.gallery-arrow:disabled { opacity: .38; cursor: default; }
+.gallery-status { color: #a1847c; font-size: 9px; letter-spacing: .04em; }
 .dialog-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 28px 23px 20px 0; }
 .inline-heart { display: inline-block; width: 12px; margin-right: 4px; vertical-align: -2px; }
 .dialog-copy h2 { margin-top: 15px; color: #503a38; font: 400 39px/1.07 Georgia, serif; letter-spacing: -.04em; }
