@@ -106,4 +106,17 @@ export const memories = [
     audio: '/audio/jemi.mp3',
     rotation: '1.2deg',
   },
+  {
+    id: 'olyn',
+    name: 'OWYNNN',
+    popupTitle: 'HBD MOMMY 💋',
+    popupSignoff: '',
+    sticker: '/stickers/olyn-cutout.png',
+    stickerAlt: 'Illustrated placeholder head sticker for Olyn',
+    photo: '',
+    photoAlt: '',
+    wish: 'MWAH MWAH HAPPIEST BIRTHDAY TO THE SEXIEST MOST HOTTEST BAD BITCH IN THE WORLDDD!!! ILYSM AND IMYSMMMM PLEASE COME BACK TO VANCOUVER KANGEN ABIS!! AND I HOPE YOU HAVE THE GREATEST BIRTHDAY EVER BB❤️❤️💋❤️💋 LE PHOQUE M’A POUSSÉ',
+    audio: '/audio/olyn.m4a',
+    rotation: '1.2deg',
+  },
 ]
