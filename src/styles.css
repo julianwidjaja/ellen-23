@@ -141,9 +141,26 @@ h1, h2, p, figure { margin: 0; }
   .header-note { font-size: 13px; }
   .hero { height: 570px; min-height: 0; }
   .hero::before { width: min(112%, 490px); height: 360px; }
-  .hero-sticker { width: 46px; height: 54px; }
+  .hero .hero-sticker { width: 43px; height: 52px; }
+  .sticker-heart, .sticker-star { display: none; }
   .hero-sticker:nth-of-type(1), .hero-sticker:nth-of-type(2), .hero-sticker:nth-of-type(3), .hero-sticker:nth-of-type(4), .hero-sticker:nth-of-type(5), .hero-sticker:nth-of-type(6), .hero-sticker:nth-of-type(7), .hero-sticker:nth-of-type(8) { top: 8px; bottom: auto; }
   .hero-sticker:nth-of-type(9), .hero-sticker:nth-of-type(10), .hero-sticker:nth-of-type(11), .hero-sticker:nth-of-type(12), .hero-sticker:nth-of-type(13), .hero-sticker:nth-of-type(14), .hero-sticker:nth-of-type(15), .hero-sticker:nth-of-type(16) { top: auto; bottom: 8px; }
+  .hero-sticker:nth-of-type(1) { top: 2px; }
+  .hero-sticker:nth-of-type(2) { top: 12px; }
+  .hero-sticker:nth-of-type(3) { top: 4px; }
+  .hero-sticker:nth-of-type(4) { top: 18px; }
+  .hero-sticker:nth-of-type(5) { top: 7px; }
+  .hero-sticker:nth-of-type(6) { top: 14px; }
+  .hero-sticker:nth-of-type(7) { top: 3px; }
+  .hero-sticker:nth-of-type(8) { top: 10px; }
+  .hero-sticker:nth-of-type(9) { bottom: 9px; }
+  .hero-sticker:nth-of-type(10) { bottom: 18px; }
+  .hero-sticker:nth-of-type(11) { bottom: 5px; }
+  .hero-sticker:nth-of-type(12) { bottom: 15px; }
+  .hero-sticker:nth-of-type(13) { bottom: 3px; }
+  .hero-sticker:nth-of-type(14) { bottom: 12px; }
+  .hero-sticker:nth-of-type(15) { bottom: 6px; }
+  .hero-sticker:nth-of-type(16) { bottom: 16px; }
   .hero-sticker:nth-of-type(1), .hero-sticker:nth-of-type(9) { left: 0%; right: auto; }
   .hero-sticker:nth-of-type(2), .hero-sticker:nth-of-type(10) { left: 12%; right: auto; }
   .hero-sticker:nth-of-type(3), .hero-sticker:nth-of-type(11) { left: 24%; right: auto; }
@@ -171,7 +188,7 @@ h1, h2, p, figure { margin: 0; }
   .hero::before { width: 113%; height: 315px; }
   .hero h1 { font-size: clamp(52px, 14vw, 68px); }
   .hero-description { max-width: 255px; margin-inline: auto; font-size: 14px; }
-  .hero-sticker { width: 33px; height: 39px; }
+  .hero .hero-sticker { width: 28px; height: 34px; }
   .hero-sticker:nth-of-type(1), .hero-sticker:nth-of-type(9) { left: 0%; }
   .hero-sticker:nth-of-type(2), .hero-sticker:nth-of-type(10) { left: 12%; }
   .hero-sticker:nth-of-type(3), .hero-sticker:nth-of-type(11) { left: 24%; }
